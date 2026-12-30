@@ -10,9 +10,11 @@ import { weatherAgent } from './agents/weather-agent';
 import { githubAgent } from './agents/github-agent';
 import { toolCallAppropriatenessScorer, completenessScorer, translationScorer } from './scorers/weather-scorer';
 import { registerApiRoute } from '@mastra/core/server';
+import { VercelDeployer } from '@mastra/deployer-vercel';
 import { landingHtml } from './landing';
 
 export const mastra = new Mastra({
+  deployer: new VercelDeployer(),
   server: {
     apiRoutes: [
       registerApiRoute('/', {
@@ -27,7 +29,7 @@ export const mastra = new Mastra({
   scorers: { toolCallAppropriatenessScorer, completenessScorer, translationScorer },
   storage: new LibSQLStore({
   id: "mastra-storage",
-  url: process.env.LIBSQL_URL!,
+  url: process.env.LIBSQL_URL || ':memory:',
   authToken: process.env.LIBSQL_TOKEN,
 }),
   logger: new PinoLogger({
