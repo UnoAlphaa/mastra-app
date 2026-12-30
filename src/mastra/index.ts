@@ -9,8 +9,19 @@ import { weatherWorkflow } from './workflows/weather-workflow';
 import { weatherAgent } from './agents/weather-agent';
 import { githubAgent } from './agents/github-agent';
 import { toolCallAppropriatenessScorer, completenessScorer, translationScorer } from './scorers/weather-scorer';
+import { registerApiRoute } from '@mastra/core/server';
+import { landingHtml } from './landing';
 
 export const mastra = new Mastra({
+  server: {
+    apiRoutes: [
+      registerApiRoute('/', {
+        method: 'GET',
+        requiresAuth: false,
+        handler: async (c) => c.html(landingHtml),
+      }),
+    ],
+  },
   workflows: { weatherWorkflow },
   agents: { weatherAgent, githubAgent },
   scorers: { toolCallAppropriatenessScorer, completenessScorer, translationScorer },
